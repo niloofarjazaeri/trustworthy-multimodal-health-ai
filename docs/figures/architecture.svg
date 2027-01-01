@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#191919">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#666"/></marker></defs>
+<rect width="960" height="330" fill="#fff"/>
+<g stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#a)">
+<path d="M170 80H208"/><path d="M350 80H388"/><path d="M530 80H590V128H608"/>
+<path d="M170 210H208"/><path d="M350 210H590V162H608"/>
+<path d="M750 145H788"/>
+<path d="M680 262V197"/></g>
+<g stroke="#257de0" stroke-width="1.5" fill="#eef5fd">
+<rect x="20" y="45" width="150" height="70" rx="6"/><rect x="210" y="45" width="140" height="70" rx="6"/><rect x="390" y="45" width="140" height="70" rx="6"/></g>
+<g stroke="#f47230" stroke-width="1.5" fill="#fef3ed">
+<rect x="20" y="175" width="150" height="70" rx="6"/><rect x="210" y="175" width="140" height="70" rx="6"/></g>
+<g stroke="#666" stroke-width="1.5" fill="#f7f7f7">
+<rect x="610" y="95" width="140" height="100" rx="6"/><rect x="790" y="95" width="150" height="100" rx="6"/>
+<rect x="590" y="264" width="180" height="46" rx="6"/></g>
+<g text-anchor="middle">
+<text x="95" y="76" font-weight="bold">Wrist PPG</text><text x="95" y="97" fill="#555">8 s at 64 Hz</text>
+<text x="280" y="76" font-weight="bold">CNN encoder</text><text x="280" y="97" fill="#555">64 channels</text>
+<text x="460" y="76" font-weight="bold">LMU memory</text><text x="460" y="97" fill="#555">3 s of context</text>
+<text x="95" y="206" font-weight="bold">Wrist motion</text><text x="95" y="227" fill="#555">3 axes at 32 Hz</text>
+<text x="280" y="206" font-weight="bold">CNN encoder</text><text x="280" y="227" fill="#555">64 channels</text>
+<text x="680" y="139" font-weight="bold">Fusion</text><text x="680" y="160" fill="#555">masked features</text>
+<text x="865" y="130" font-weight="bold">Heart rate</text><text x="865" y="151" fill="#555">bpm, averaged over</text><text x="865" y="169" fill="#555">three networks</text>
+<text x="680" y="292" font-weight="bold">Sensor present? 0 / 1</text></g>
+<text x="20" y="292" fill="#555">Chest ECG gives the reference heart rate. It is never a model input.</text>
+</svg>
