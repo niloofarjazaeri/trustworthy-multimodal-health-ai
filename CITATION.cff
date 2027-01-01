@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: If you use this code, please cite it and the PPG-DaLiA dataset.
+title: Trustworthy Multimodal Health AI
+type: software
+authors:
+  - family-names: Jazaeri
+    given-names: Niloofar
+    affiliation: University of Ottawa
+repository-code: https://github.com/niloofarjazaeri/trustworthy-multimodal-health-ai
+license: MIT
+version: 0.2.0
+references:
+  - type: article
+    title: "Deep PPG: Large-Scale Heart Rate Estimation with Convolutional Neural Networks"
+    authors:
+      - {family-names: Reiss, given-names: Attila}
+      - {family-names: Indlekofer, given-names: Ina}
+      - {family-names: Schmidt, given-names: Philip}
+      - {family-names: Van Laerhoven, given-names: Kristof}
+    journal: Sensors
+    year: 2019
+    doi: 10.3390/s19143079

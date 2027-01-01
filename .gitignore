@@ -1,1 +1,21 @@
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+build/
+dist/
 
+# Data, weights and window-level outputs stay local
+data/
+outputs/
+*.pkl
+*.npz
+*.pt
+*.pth
+*.zip
+
+# Secrets
+.env
