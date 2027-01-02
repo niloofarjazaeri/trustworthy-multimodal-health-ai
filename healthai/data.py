@@ -92,17 +92,20 @@ def download(root) -> Path:
     return target
 
 
-def _pickles_in_zip(path):
-    """Yield (subject, bytes) from the archive, including its nested data.zip."""
+def _pickles_in_zip(path, nested=False):
+    """Yield (subject, bytes) from the archive, including the data.zip inside it.
+
+    Each person's folder also holds a zip of raw Empatica files, which is skipped.
+    """
     with zipfile.ZipFile(path) as archive:
         for name in archive.namelist():
             stem, suffix = Path(name).stem, Path(name).suffix
-            if suffix == ".zip":
-                nested = Path(path).with_name("nested.zip")
-                with archive.open(name) as src, open(nested, "wb") as dst:
+            if suffix == ".zip" and not nested:
+                inner = Path(path).with_name("nested.zip")
+                with archive.open(name) as src, open(inner, "wb") as dst:
                     shutil.copyfileobj(src, dst, 1 << 20)
-                yield from _pickles_in_zip(nested)
-                nested.unlink()
+                yield from _pickles_in_zip(inner, nested=True)
+                inner.unlink()
             elif suffix == ".pkl" and stem[:1] == "S" and stem[1:].isdigit():
                 yield int(stem[1:]), archive.read(name)
 
