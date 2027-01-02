@@ -1,3 +1,4 @@
+import io
 import pickle
 import zipfile
 
@@ -28,14 +29,22 @@ def test_windows_are_aligned(tmp_path, record):
 
 
 def test_prepare_reads_nested_official_zip(tmp_path, record):
+    raw_device_zip = io.BytesIO()
+    with zipfile.ZipFile(raw_device_zip, "w") as z:
+        z.writestr("BVP.csv", "0")
     inner = tmp_path / "data.zip"
     with zipfile.ZipFile(inner, "w") as z:
-        z.writestr("PPG_FieldStudy/S3/S3.pkl", pickle.dumps(record, protocol=2))
+        # The official folders also hold a raw-device zip, listed before the next person.
+        for subject in (3, 4):
+            folder = f"PPG_FieldStudy/S{subject}/S{subject}"
+            z.writestr(f"{folder}_E4.zip", raw_device_zip.getvalue())
+            z.writestr(f"{folder}.pkl", pickle.dumps(record, protocol=2))
     outer = tmp_path / "official.zip"
     with zipfile.ZipFile(outer, "w") as z:
         z.write(inner, "data.zip")
     data.prepare(outer, tmp_path / "out")
-    assert len(data.load_subject(tmp_path / "out", 3)) == len(record["label"])
+    for subject in (3, 4):
+        assert len(data.load_subject(tmp_path / "out", subject)) == len(record["label"])
     assert not data.is_simulated(tmp_path / "out")
 
 
